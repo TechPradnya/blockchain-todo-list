@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Blockchain To-Do List</title>
+  <!-- Link external CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">
+        <div class="dot"></div>
+        <div>
+          <h1>Blockchain To-Do</h1>
+          <p class="lead">Simple, friendly tasks to learn & build blockchain skills — saved locally in your browser.</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- Left Panel -->
+      <section class="card">
+        <h3 style="margin-top:0">Add new task</h3>
+        <p style="margin:6px 0 12px;color:var(--muted);font-size:13px">
+          A friendly form for beginners — choose category and a small note.
+        </p>
+
+        <label for="title">Task title</label>
+        <input id="title" type="text" placeholder="Example: Learn 'view' & 'pure' functions in Solidity" />
+
+        <div style="height:8px"></div>
+        <div class="row">
+          <div style="flex:1">
+            <label for="category">Category</label>
+            <select id="category">
+              <option>Learning</option>
+              <option>Practice</option>
+              <option>Project</option>
+              <option>Research</option>
+              <option>Deploy</option>
+            </select>
+          </div>
+          <div style="width:130px">
+            <label for="due">Due</label>
+            <input id="due" type="date" />
+          </div>
+        </div>
+
+        <div style="height:10px"></div>
+        <label for="note">Short note (optional)</label>
+        <input id="note" type="text" placeholder="Why this task matters or a tiny checklist" />
+
+        <div style="height:12px"></div>
+        <div class="row">
+          <button id="addBtn">Add Task</button>
+          <button id="clearAll" class="ghost">Clear All</button>
+          <button id="exportJson" class="ghost">Export JSON</button>
+          <button id="importJson" class="ghost">Import JSON</button>
+          <!-- hidden file input used by Import -->
+          <input id="importFile" type="file" accept=".json,application/json" />
+        </div>
+
+        <hr style="margin:14px 0;border:none;border-top:1px solid rgba(255,255,255,0.03)">
+        <small style="color:var(--muted)">Tips: Click a task checkbox to mark done. Use Export/Import JSON to backup or share tasks.</small>
+      </section>
+
+      <!-- Right Panel -->
+      <section>
+        <div class="card" style="margin-bottom:12px">
+          <div class="controls">
+            <input id="search" type="text" placeholder="Search tasks (title or note)" style="flex:1;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit" />
+            <div class="filters">
+              <select id="filterCat">
+                <option value="all">All categories</option>
+                <option value="Learning">Learning</option>
+                <option value="Practice">Practice</option>
+                <option value="Project">Project</option>
+                <option value="Research">Research</option>
+                <option value="Deploy">Deploy</option>
+              </select>
+              <select id="filterStatus">
+                <option value="all">All</option>
+                <option value="active">Active</option>
+                <option value="done">Done</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="taskList" class="tasks"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 10px 0">Quick start sample tasks</h3>
+          <div class="empty">
+            <p style="margin:0 0 6px 0">If you prefer a starting list, click "Load Sample Tasks" to add beginner-friendly blockchain tasks.</p>
+            <div style="height:10px"></div>
+            <div class="row" style="justify-content:center">
+              <button id="loadSample">Load Sample Tasks</button>
+              <button id="clearCompleted" class="ghost">Clear Completed</button>
+            </div>
+          </div>
+          <hr style="margin:12px 0;border:none;border-top:1px solid rgba(255,255,255,0.03)">
+          <footer><small>Built for newcomers — no accounts, private data stored in your browser only.</small></footer>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Link external JS -->
+  <script src="script.js"></script>
+</body>
+</html>
